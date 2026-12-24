@@ -15,10 +15,13 @@ option(ENGINE_BUILD_TESTS "Build the unit test binaries" ON)
 option(ENGINE_BUILD_BENCHMARKS "Build the matching benchmark" ON)
 
 # spdlog (async, structured logging) is used by the HTTP adapter only.
+# v1.15.3 bundles fmt 11.x; v1.14.1's bundled fmt 10.2.1 fails to compile with
+# Clang >= 19 ("call to consteval function ... is not a constant expression").
 include(FetchContent)
 FetchContent_Declare(
     spdlog
-    URL https://github.com/gabime/spdlog/archive/refs/tags/v1.14.1.tar.gz
+    URL https://github.com/gabime/spdlog/archive/refs/tags/v1.15.3.tar.gz
+    URL_HASH SHA256=15a04e69c222eb6c01094b5c7ff8a249b36bb22788d72519646fb85feb267e67
     DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 FetchContent_MakeAvailable(spdlog)
