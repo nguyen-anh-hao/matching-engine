@@ -26,20 +26,14 @@ public:
     OrderBook(OrderBook&&) = delete;
     OrderBook& operator=(OrderBook&&) = delete;
 
-    // Match an incoming order against the resting book, filling FIFO within
-    // price levels and skipping the incoming account's own orders (self-trade
-    // prevention). Appends any resulting trades. Timestamps and ids are left at
-    // zero; the engine stamps them, which keeps the book free of clock reads.
+    // Match an incoming order against the resting book: FIFO within price levels, skipping the
+    // incoming account's own orders. Ids/timestamps stay zero for the engine to stamp (no clock reads).
     void match(Order* incoming, std::vector<Trade>& trades);
 
-    // Insert a remaining (resting) order into the book.
     void add(Order* order);
 
-    // Remove an order from the book. Returns false if it was not resting.
     bool remove(Order* order);
 
-    // Whether there is enough opposite liquidity to fully fill the order at
-    // once (used by the FOK pre-check).
     bool can_fill_completely(const Order* order) const;
 
     // True when resting a limit order at its price would cross the opposite
@@ -58,4 +52,4 @@ private:
     AskMap asks_;
 };
 
-} // namespace exchange
+}

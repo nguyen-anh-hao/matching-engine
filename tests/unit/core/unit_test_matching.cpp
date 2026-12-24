@@ -1,5 +1,3 @@
-// Core matching behaviour: price-time priority, partial fills, cancels, input
-// validation and the read-only projections (book, ticker, open orders).
 #include "exchange/core/engine.hpp"
 
 #include "support/order_factory.hpp"
@@ -63,7 +61,7 @@ void test_cancel_semantics() {
 
     CHECK(!engine.cancel_order(order.order_id, "OTHER"));
     CHECK(engine.cancel_order(order.order_id, "TSLA"));
-    CHECK(!engine.cancel_order(order.order_id, "TSLA")); // already gone
+    CHECK(!engine.cancel_order(order.order_id, "TSLA"));
     CHECK(!engine.cancel_order(999999, "TSLA"));
     CHECK(engine.snapshot("TSLA", 10).bids.empty());
     CHECK(engine.open_orders("TSLA").empty());
@@ -101,10 +99,10 @@ void test_price_improvement() {
     const auto result = engine.place_order(limit_order("GOOG", Side::Buy, 12, 100, 1));
     CHECK(result.status == OrderStatus::Filled);
     CHECK(result.trades.size() == 1);
-    CHECK(result.trades[0].price == price(11)); // maker price wins
+    CHECK(result.trades[0].price == price(11));
 }
 
-} // namespace
+}
 
 int main() {
     test_price_time_priority();

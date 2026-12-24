@@ -37,7 +37,7 @@ Order* build_order(OrderPool& pool, const OrderRequest& request, OrderID id, Seq
     return order;
 }
 
-} // namespace
+}
 
 PlaceResult MatchingEngine::place_order(const OrderRequest& request) {
     if (const auto reason = detail::validate_order_shape(request); reason.has_value()) {
@@ -138,4 +138,4 @@ bool MatchingEngine::cancel_order(OrderID order_id, const std::string& symbol) {
     return true;
 }
 
-} // namespace exchange
+}

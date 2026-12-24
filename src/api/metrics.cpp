@@ -89,4 +89,4 @@ std::string Metrics::render(size_t pool_capacity) const {
     return out.str();
 }
 
-} // namespace exchange
+}

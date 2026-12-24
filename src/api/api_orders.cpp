@@ -160,4 +160,4 @@ void ApiHandler::cancel_order(const http::Request& request, int& status, std::st
     body = R"({"success":false,"error":"order_not_found"})";
 }
 
-} // namespace exchange
+}

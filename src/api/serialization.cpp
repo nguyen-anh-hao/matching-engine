@@ -140,4 +140,4 @@ std::string levels_to_json(const std::vector<PriceLevel>& levels) {
     return out;
 }
 
-} // namespace exchange::api_detail
+}

@@ -19,11 +19,9 @@ enum class RejectReason : std::uint8_t {
     InvalidPrice,
 };
 
-// Checks the request in isolation, without touching engine state. Capacity
-// limits that depend on the book count stay in the engine.
 std::optional<RejectReason> validate_order_shape(const OrderRequest& request);
 
 const char* rejection_message(RejectReason reason) noexcept;
 
-} // namespace detail
-} // namespace exchange
+}
+}

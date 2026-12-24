@@ -140,7 +140,7 @@ std::string url_decode(std::string_view text) {
     return decoded;
 }
 
-} // namespace
+}
 
 void send_response(socket_t socket, int status, std::string_view body, std::string_view content_type) {
     if (socket == kInvalidSocket)
@@ -268,4 +268,4 @@ std::optional<std::string> query_param(std::string_view query, std::string_view 
     return std::nullopt;
 }
 
-} // namespace exchange::http
+}

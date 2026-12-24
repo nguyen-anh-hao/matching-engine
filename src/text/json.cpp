@@ -102,7 +102,7 @@ private:
     size_t position_ = 0;
 };
 
-} // namespace
+}
 
 std::string escape(std::string_view value) {
     std::string out;
@@ -192,4 +192,4 @@ std::optional<Object> parse_object(std::string_view body) {
     return object;
 }
 
-} // namespace exchange::json
+}

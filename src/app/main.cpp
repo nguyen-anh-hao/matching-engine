@@ -18,7 +18,7 @@ namespace {
 constexpr std::uint16_t kDefaultPort = 9001;
 volatile std::sig_atomic_t g_stop_requested = 0;
 
-} // namespace
+}
 
 extern "C" void handle_stop_signal(int) {
     g_stop_requested = 1;
@@ -60,7 +60,7 @@ void configure_logging() {
 #endif
 }
 
-} // namespace
+}
 
 int main(int argc, char** argv) {
     using namespace exchange;

@@ -25,4 +25,4 @@ std::string trades_to_json(const std::vector<Trade>& trades);
 std::string orders_to_json(const std::vector<OrderSnapshot>& orders);
 std::string levels_to_json(const std::vector<PriceLevel>& levels);
 
-} // namespace exchange::api_detail
+}

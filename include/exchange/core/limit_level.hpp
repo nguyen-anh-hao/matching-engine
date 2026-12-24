@@ -77,4 +77,4 @@ private:
     Quantity total_qty_ = 0;
 };
 
-} // namespace exchange
+}

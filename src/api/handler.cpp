@@ -72,4 +72,4 @@ void ApiHandler::dispatch(const http::Request& request, int& status, std::string
     body = api_detail::error_body(404);
 }
 
-} // namespace exchange
+}

@@ -79,4 +79,4 @@ std::vector<OrderSnapshot> MatchingEngine::open_orders(const std::string& symbol
     return orders;
 }
 
-} // namespace exchange
+}

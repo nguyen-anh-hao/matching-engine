@@ -1,6 +1,3 @@
-// Throughput/latency benchmark for the matching engine. Measures nanoseconds per
-// order when continuously crossing a single symbol's book. A warm-up engine runs
-// first so the measurement does not include cold caches or allocator growth.
 #include "exchange/core/engine.hpp"
 
 #include <chrono>
@@ -21,7 +18,6 @@ OrderRequest make_request(Side side, Price price, Quantity quantity, AccountID a
     return request;
 }
 
-// Returns the number of orders that were unexpectedly rejected.
 int run_batch(MatchingEngine& engine, const OrderRequest& buy, int iterations) {
     int rejected = 0;
     for (int i = 0; i < iterations; ++i) {
@@ -31,7 +27,7 @@ int run_batch(MatchingEngine& engine, const OrderRequest& buy, int iterations) {
     return rejected;
 }
 
-} // namespace
+}
 
 int main() {
     constexpr int kIterations = 200'000;
@@ -41,7 +37,6 @@ int main() {
         make_request(Side::Sell, 100 * kScale, static_cast<Quantity>(kIterations) * kScale, 1);
     const OrderRequest buy = make_request(Side::Buy, 100 * kScale, kScale, 2);
 
-    // Warm-up run (result ignored).
     {
         MatchingEngine warmup;
         warmup.place_order(seed);

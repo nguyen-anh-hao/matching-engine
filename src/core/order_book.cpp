@@ -127,4 +127,4 @@ bool OrderBook::crossed() const {
     return bids_.begin()->first >= asks_.begin()->first;
 }
 
-} // namespace exchange
+}

@@ -11,7 +11,7 @@ constexpr bool is_digit(char c) {
     return c >= '0' && c <= '9';
 }
 
-} // namespace
+}
 
 std::optional<Price> parse_fixed(std::string_view text) {
     if (text.empty())
@@ -95,4 +95,4 @@ std::string format_fixed(Price raw) {
     return result;
 }
 
-} // namespace exchange
+}

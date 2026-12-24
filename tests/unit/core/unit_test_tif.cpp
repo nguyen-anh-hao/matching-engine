@@ -1,5 +1,3 @@
-// Immediate order semantics: FOK, IOC and market orders (full, partial and no
-// liquidity), including the terminal status rules.
 #include "exchange/core/engine.hpp"
 
 #include "support/order_factory.hpp"
@@ -39,7 +37,7 @@ void test_fok_full_fill_across_levels() {
 
 void test_fok_excludes_own_liquidity() {
     MatchingEngine engine;
-    engine.place_order(limit_order("OWN", Side::Sell, 10, 50, 1)); // same account as taker
+    engine.place_order(limit_order("OWN", Side::Sell, 10, 50, 1));
     engine.place_order(limit_order("OWN", Side::Sell, 10, 50, 2));
 
     const auto result = engine.place_order(limit_order("OWN", Side::Buy, 10, 100, 1, TimeInForce::FOK));
@@ -49,7 +47,7 @@ void test_fok_excludes_own_liquidity() {
 
     const auto snapshot = engine.snapshot("OWN", 0);
     CHECK(snapshot.asks.size() == 1);
-    CHECK(snapshot.asks[0].quantity == qty(100)); // both asks are untouched
+    CHECK(snapshot.asks[0].quantity == qty(100));
 }
 
 void test_ioc_partial_cancels_remainder() {
@@ -63,7 +61,7 @@ void test_ioc_partial_cancels_remainder() {
     CHECK(result.leaves == qty(50));
     CHECK(result.trades.size() == 1);
     CHECK(!result.reason.empty());
-    CHECK(engine.snapshot("IOC", 0).bids.empty()); // remainder never rested
+    CHECK(engine.snapshot("IOC", 0).bids.empty());
 }
 
 void test_market_order_without_liquidity() {
@@ -82,7 +80,7 @@ void test_market_order_partial_fill() {
 
     const auto result = engine.place_order(market_order("MKT", Side::Buy, 100, 1));
     CHECK(result.accepted);
-    CHECK(result.status == OrderStatus::PartiallyFilled); // never "Rejected" with fills
+    CHECK(result.status == OrderStatus::PartiallyFilled);
     CHECK(result.executed == qty(50));
     CHECK(result.leaves == qty(50));
     CHECK(!result.reason.empty());
@@ -105,7 +103,7 @@ void test_market_order_full_fill() {
     CHECK(result.reason.empty());
 }
 
-} // namespace
+}
 
 int main() {
     test_fok_insufficient_liquidity();

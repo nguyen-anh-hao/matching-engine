@@ -15,7 +15,7 @@ inline int summary() {
     return 1;
 }
 
-} // namespace test
+}
 
 #define CHECK(condition)                                                                                     \
     do {                                                                                                     \

@@ -1,5 +1,3 @@
-// Tests for HTTP request framing and query-string handling. Pure parsing only,
-// so no socket is required.
 #include "exchange/net/http.hpp"
 
 #include "support/test_util.hpp"
@@ -26,8 +24,7 @@ int main() {
 
     CHECK(parse_request("GET /health HTTP/1.0\r\n\r\n").error_status == 0);
 
-    // Framing errors
-    CHECK(parse_request("GET / HTTP/1.1").error_status == 400); // no CRLFCRLF
+    CHECK(parse_request("GET / HTTP/1.1").error_status == 400);
     CHECK(parse_request("GET / HTTP/1.1\r\nBadHeader\r\n\r\n").error_status == 400);
     CHECK(parse_request("GET / HTTP/1.1\r\nContent-Length: x\r\n\r\n").error_status == 400);
     CHECK(parse_request("GET / HTTP/1.1\r\nContent-Length: 10\r\n\r\nshort").error_status == 400);
@@ -45,7 +42,6 @@ int main() {
     oversized_headers += "\r\n\r\n";
     CHECK(parse_request(oversized_headers).error_status == 431);
 
-    // Query string decoding
     const std::string query = "symbol=AAPL&depth=2";
     CHECK(query_param(query, "symbol").value() == "AAPL");
     CHECK(query_param(query, "depth").value() == "2");

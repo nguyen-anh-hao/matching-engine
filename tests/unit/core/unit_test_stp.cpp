@@ -1,5 +1,3 @@
-// Self-trade prevention: own resting liquidity is skipped, and any remainder
-// that could only rest crossed against the same account is cancelled.
 #include "exchange/core/engine.hpp"
 
 #include "support/order_factory.hpp"
@@ -16,8 +14,6 @@ void test_self_trade_never_crosses_book() {
     MatchingEngine engine;
     engine.place_order(limit_order("STP", Side::Sell, 10, 100, 1));
 
-    // Same account tries to cross its own ask: the remainder must be cancelled,
-    // not rested at 10 (which would leave a locked book).
     const auto result = engine.place_order(limit_order("STP", Side::Buy, 10, 100, 1));
     CHECK(!result.accepted);
     CHECK(result.status == OrderStatus::Cancelled);
@@ -50,7 +46,7 @@ void test_self_trade_rests_when_not_crossing() {
 void test_self_trade_partial_then_blocked() {
     MatchingEngine engine;
     engine.place_order(limit_order("STP", Side::Sell, 10, 50, 2));
-    engine.place_order(limit_order("STP", Side::Sell, 10, 50, 1)); // own resting ask
+    engine.place_order(limit_order("STP", Side::Sell, 10, 50, 1));
 
     const auto result = engine.place_order(limit_order("STP", Side::Buy, 10, 150, 1));
     CHECK(result.accepted);
@@ -66,7 +62,7 @@ void test_self_trade_partial_then_blocked() {
     CHECK(snapshot.asks[0].quantity == qty(50));
 }
 
-} // namespace
+}
 
 int main() {
     test_self_trade_never_crosses_book();

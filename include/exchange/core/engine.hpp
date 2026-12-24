@@ -30,22 +30,14 @@ public:
 
     PlaceResult place_order(const OrderRequest& request);
 
-    // Cancel a resting order. Returns false if the order is unknown, not open,
-    // or belongs to a different symbol.
     bool cancel_order(OrderID order_id, const std::string& symbol);
 
-    // L2 depth snapshot. depth == 0 returns the full book.
     OrderBookSnapshot snapshot(const std::string& symbol, uint32_t depth) const;
 
-    // Ticker (last price + best bid/ask) for a symbol.
     Ticker ticker(const std::string& symbol) const;
 
-    // Open (NEW / PARTIALLY_FILLED) orders, optionally filtered by symbol,
-    // ordered by match sequence.
     std::vector<OrderSnapshot> open_orders(const std::string& symbol) const;
 
-    // Number of order slots ever allocated by the pool. Constant in steady
-    // state when orders are cancelled/filled; exposed as a metrics gauge.
     size_t order_pool_capacity() const { return pool_.capacity(); }
 
 private:
@@ -66,4 +58,4 @@ private:
     uint64_t sequence_ = 0;
 };
 
-} // namespace exchange
+}

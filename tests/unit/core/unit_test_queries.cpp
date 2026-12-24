@@ -1,5 +1,3 @@
-// Read-only projections: per-symbol isolation, L2 depth, ticker, deterministic
-// open-order listing and order-pool reuse.
 #include "exchange/core/engine.hpp"
 
 #include "support/order_factory.hpp"
@@ -86,7 +84,7 @@ void test_order_pool_is_reused() {
     CHECK(engine.order_pool_capacity() == 1);
 }
 
-} // namespace
+}
 
 int main() {
     test_multi_symbol_isolation();

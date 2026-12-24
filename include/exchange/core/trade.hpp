@@ -7,7 +7,6 @@
 
 namespace exchange {
 
-// A single executed trade between a maker (resting order) and a taker (incoming).
 struct Trade {
     TradeID id = 0;
     std::string symbol;
@@ -20,4 +19,4 @@ struct Trade {
     int64_t timestamp_ns = 0;
 };
 
-} // namespace exchange
+}

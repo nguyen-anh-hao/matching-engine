@@ -9,8 +9,6 @@
 
 namespace exchange {
 
-// Translates HTTP requests into engine operations and renders JSON responses.
-// Engine access is serialized through the mutex owned by HttpServer.
 class ApiHandler {
 public:
     ApiHandler(MatchingEngine& engine, std::mutex& engine_mutex, Metrics& metrics);
@@ -30,4 +28,4 @@ private:
     Metrics& metrics_;
 };
 
-} // namespace exchange
+}

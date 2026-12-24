@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# End-to-end smoke test for the HTTP adapter: starts the binary, exercises every
-# route, and verifies graceful shutdown on SIGTERM.
-#
+# HTTP adapter smoke test: starts the binary, exercises every route, verifies graceful shutdown on SIGTERM.
 # Usage: tests/integration/http_smoke_test.sh <path-to-matching-engine> [port]
 set -euo pipefail
 
@@ -36,7 +34,6 @@ fail() {
 }
 
 request() {
-    # request <method> <path> [body]
     local method=$1 path=$2 payload=${3:-}
     if [ -n "$payload" ]; then
         curl -s -o "$body_file" -w '%{http_code}' -X "$method" --data-binary "$payload" "$base$path"
@@ -46,7 +43,6 @@ request() {
 }
 
 expect_status() {
-    # expect_status <method> <path> <expected> [body]
     local actual
     actual=$(request "$1" "$2" "${4:-}")
     [ "$actual" = "$3" ] || fail "$1 $2 expected $3, got $actual: $(cat "$body_file")"

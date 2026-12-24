@@ -10,12 +10,10 @@ constexpr bool has_executed(const Order& order) {
     return order.executed > 0;
 }
 
-} // namespace
+}
 
-// Priority order: a fully executed order is done, a market order never rests,
-// non-GTC orders drop the remainder, and a remainder only rests when it cannot
-// cross the opposite side (a cross here means self-trade prevention skipped
-// liquidity).
+// Priority order: fully executed is done; market orders never rest; non-GTC drop the
+// remainder; a remainder rests only when it cannot cross the opposite side.
 FinalizeDecision decide_finalize(const Order& incoming, const OrderBook& book) {
     FinalizeDecision decision;
     decision.accepted = has_executed(incoming);
@@ -51,4 +49,4 @@ FinalizeDecision decide_finalize(const Order& incoming, const OrderBook& book) {
     return decision;
 }
 
-} // namespace exchange::detail
+}

@@ -1,7 +1,5 @@
 #pragma once
 
-// Shared request builders for the order-book test suites.
-
 #include "exchange/core/engine.hpp"
 
 #include <cstdint>
@@ -43,4 +41,4 @@ inline exchange::OrderRequest market_order(std::string symbol, exchange::Side si
     return request;
 }
 
-} // namespace test
+}

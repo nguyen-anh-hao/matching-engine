@@ -13,7 +13,7 @@ namespace {
 
 constexpr uint32_t kMaxDepth = 1000;
 
-} // namespace
+}
 
 void ApiHandler::open_orders(const http::Request& request, int& status, std::string& body) {
     std::string symbol;
@@ -97,4 +97,4 @@ void ApiHandler::prometheus(std::string& body, std::string& content_type) {
     content_type = "text/plain; version=0.0.4; charset=utf-8";
 }
 
-} // namespace exchange
+}

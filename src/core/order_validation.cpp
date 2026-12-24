@@ -30,4 +30,4 @@ const char* rejection_message(RejectReason reason) noexcept {
     return "invalid order";
 }
 
-} // namespace exchange::detail
+}

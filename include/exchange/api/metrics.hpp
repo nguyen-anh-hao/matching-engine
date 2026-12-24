@@ -42,4 +42,4 @@ private:
     std::array<std::atomic<uint64_t>, kLatencyBuckets> latency_buckets_{};
 };
 
-} // namespace exchange
+}

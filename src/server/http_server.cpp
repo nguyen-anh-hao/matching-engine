@@ -140,4 +140,4 @@ void HttpServer::handle_connection(net::socket_t client) {
     http::send_response(client, status, body, content_type);
 }
 
-} // namespace exchange
+}

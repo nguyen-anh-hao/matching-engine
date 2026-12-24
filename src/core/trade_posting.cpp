@@ -26,4 +26,4 @@ void stamp_trades(std::vector<Trade>& trades, std::string_view symbol, std::int6
     }
 }
 
-} // namespace exchange::detail
+}

@@ -1,6 +1,3 @@
-// Policy-level tests for the helpers extracted out of the engine hot path:
-// request validation, the finalize decision table, and trade post-processing.
-// These run without an engine instance so every branch is cheap to cover.
 #include "exchange/core/engine.hpp"
 #include "exchange/core/order.hpp"
 #include "exchange/core/order_book.hpp"
@@ -52,8 +49,6 @@ void test_validation_accepts_valid_requests() {
     market.price = 0;
     CHECK(!detail::validate_order_shape(market).has_value());
 
-    // Market orders never read the price, so a negative one is not rejected by
-    // the shape check (the API layer forbids it before reaching the engine).
     market.price = -1;
     CHECK(!detail::validate_order_shape(market).has_value());
 }
@@ -192,7 +187,6 @@ void test_average_price_accumulates_notional() {
 }
 
 void test_average_price_uses_128_bit_notional() {
-    // price * quantity overflows int64, but the average still fits.
     constexpr Price kLargePrice = 5'000'000'000'000'000'000LL;
     std::vector<Trade> trades(1);
     trades[0].price = kLargePrice;
@@ -214,7 +208,7 @@ void test_stamp_trades_assigns_ids_symbol_and_timestamp() {
     CHECK(trades[2].timestamp_ns == 42);
 }
 
-} // namespace
+}
 
 int main() {
     test_validation_accepts_valid_requests();

@@ -8,7 +8,6 @@
 
 namespace exchange {
 
-// Read-only projection of an order (used by open-orders queries).
 struct OrderSnapshot {
     OrderID id = 0;
     AccountID account_id = 0;
@@ -23,14 +22,12 @@ struct OrderSnapshot {
     Sequence sequence = 0;
 };
 
-// One price level of an L2 snapshot.
 struct PriceLevel {
     Price price = 0;
     Quantity quantity = 0;
     uint32_t order_count = 0;
 };
 
-// Full L2 snapshot for a symbol.
 struct OrderBookSnapshot {
     std::string symbol;
     std::vector<PriceLevel> bids;
@@ -39,7 +36,6 @@ struct OrderBookSnapshot {
     int64_t timestamp_ns = 0;
 };
 
-// Minimal ticker view for market data.
 struct Ticker {
     std::string symbol;
     Price last_price = 0;
@@ -47,4 +43,4 @@ struct Ticker {
     Price best_ask = 0;
 };
 
-} // namespace exchange
+}

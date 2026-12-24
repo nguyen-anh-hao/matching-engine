@@ -7,10 +7,8 @@
 
 namespace exchange {
 
-// Pre-allocated pool of orders. Storage grows monotonically (deque push_back
-// never invalidates pointers to existing elements) and freed orders are
-// recycled through an intrusive free-list, so the matching path performs no
-// heap allocation for order storage.
+// Pre-allocated order pool: deque push_back never invalidates pointers and freed orders
+// recycle via an intrusive free-list, so the matching path does no heap allocation.
 class OrderPool {
 public:
     OrderPool() = default;
@@ -46,4 +44,4 @@ private:
     Order* free_list_ = nullptr;
 };
 
-} // namespace exchange
+}

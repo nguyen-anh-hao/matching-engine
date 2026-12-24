@@ -79,7 +79,7 @@ bool was_interrupted() {
 }
 #endif
 
-} // namespace
+}
 
 bool init() {
 #ifdef _WIN32
@@ -218,4 +218,4 @@ bool recv_some(socket_t socket, char* buffer, std::size_t capacity, int& receive
     }
 }
 
-} // namespace exchange::net
+}

@@ -13,16 +13,11 @@ __extension__ typedef __int128 int128_t;
 
 namespace exchange {
 
-// Accumulates sum(price * quantity) for post-trade reporting. A single product
-// of two int64 values does not fit in 64 bits, so the accumulator is 128-bit
-// where the toolchain exposes it (GCC/Clang `__int128`, MSVC x64 intrinsics).
-// Bare-metal MSVC targets fall back to long double; this value is reporting
-// only and never participates in matching.
+// Accumulates sum(price * quantity) for post-trade reporting only (never matching).
+// 128-bit where available (__int128 / MSVC x64 intrinsics), else long double.
 class NotionalSum {
 public:
     void add(int64_t price, int64_t quantity) {
-        // Prices are positive for limit orders; market order trade prices come
-        // from the resting maker. Guard against negative input defensively.
         if (price <= 0 || quantity <= 0)
             return;
 #if defined(__SIZEOF_INT128__)
@@ -63,4 +58,4 @@ private:
 #endif
 };
 
-} // namespace exchange
+}

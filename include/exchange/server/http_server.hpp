@@ -13,9 +13,6 @@
 
 namespace exchange {
 
-// HTTP transport: owns the listener, a bounded connection queue and a bounded
-// worker pool. Request interpretation lives in ApiHandler; the engine itself
-// stays single-writer and is serialized by engine_mutex_.
 class HttpServer {
 public:
     HttpServer(std::uint16_t port, MatchingEngine& engine);
@@ -31,7 +28,6 @@ public:
     // joined before this object is destroyed.
     bool run();
 
-    // Thread-safe; the accept loop observes it within one select timeout.
     void stop();
 
 private:
@@ -41,12 +37,10 @@ private:
     std::uint16_t port_;
     std::atomic<bool> running_{true};
 
-    // Serializes access to the engine while HTTP I/O runs concurrently.
     std::mutex engine_mutex_;
     Metrics metrics_;
     ApiHandler api_;
 
-    // Bounded connection queue between the accept loop and the worker pool.
     static constexpr size_t kMaxQueuedConnections = 1024;
     static constexpr size_t kMinWorkers = 2;
     static constexpr size_t kMaxWorkers = 8;
@@ -57,4 +51,4 @@ private:
     bool stopping_ = false;
 };
 
-} // namespace exchange
+}
